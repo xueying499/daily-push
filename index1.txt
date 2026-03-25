@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>任务上新</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; background: linear-gradient(135deg, #ff6b6b 0%, #feca57 50%, #ff9ff3 100%); min-height: 100vh; padding: 30px 16px; }
+        .container { max-width: 720px; margin: 0 auto; }
+        .header-card { background: white; border-radius: 20px; padding: 32px 24px; text-align: center; margin-bottom: 20px; box-shadow: 0 15px 50px rgba(0,0,0,0.2); }
+        .main-title { font-size: 1.8rem; font-weight: 700; margin-bottom: 12px; background: linear-gradient(135deg, #ff6b6b, #feca57); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .subtitle { color: #666; font-size: 1rem; line-height: 1.6; }
+        .header-notice { margin-top: 20px; padding: 16px 20px; border-radius: 12px; display: flex; align-items: flex-start; gap: 10px; text-align: left; background: #e6f7ff; border: 1px solid #91d5ff; }
+        .notice-icon { font-size: 20px; flex-shrink: 0; }
+        .notice-content { flex: 1; color: #333; line-height: 1.6; }
+        .card { background: white; border-radius: 16px; padding: 24px; margin-bottom: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.15); }
+        .activity-item { border-radius: 16px; margin-bottom: 16px; overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; }
+        .activity-item:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
+        .activity-item:last-child { margin-bottom: 0; }
+        .activity-item.info { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .activity-item.info2 { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .activity-item.success { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); }
+        .activity-header { padding: 20px; color: white; cursor: pointer; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+        .activity-header-content { flex: 1; }
+        .activity-badge { display: inline-block; background: rgba(255,255,255,0.25); padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; margin-bottom: 10px; }
+        .activity-title { font-size: 1.1rem; font-weight: 600; margin-bottom: 8px; line-height: 1.4; }
+        .activity-time { font-size: 13px; opacity: 0.9; margin-bottom: 12px; }
+        .activity-quick-link { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.95); color: #333; padding: 10px 16px; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 500; }
+       .expand-btn { background: rgba(255,255,255,0.2); border: none; color: white; padding: 8px 12px; border-radius: 8px; cursor: pointer; font-size: 13px; display: flex; align-items: center; gap: 4px; white-space: nowrap; }
+        .expand-icon { transition: transform 0.3s; }
+        .expand-btn.expanded .expand-icon { transform: rotate(180deg); }
+        .activity-details { max-height: 0; overflow: hidden; transition: max-height 0.4s ease-out, padding 0.3s; background: rgba(255,255,255,0.95); }
+        .activity-details.expanded { max-height: 2000px; padding: 20px; }
+        .detail-section { margin-bottom: 16px; }
+        .detail-section:last-child { margin-bottom: 0; }
+        .detail-label { font-size: 13px; font-weight: 600; color: #667eea; margin-bottom: 6px; }
+        .detail-content { font-size: 14px; color: #333; line-height: 1.7; }
+        .detail-content ul { margin: 0; padding-left: 20px; }
+        .detail-content li { margin-bottom: 4px; }
+        .bottom-notice { background: #fff1f0; border: 2px solid #ff4d4f; border-radius: 16px; padding: 20px; margin-top: 20px; display: flex; align-items: flex-start; gap: 12px; animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 77, 79, 0.4); } 50% { box-shadow: 0 0 0 10px rgba(255, 77, 79, 0); } }
+        .bottom-notice-icon { font-size: 24px; flex-shrink: 0; }
+        .bottom-notice-content { flex: 1; color: #cf1322; font-weight: 600; font-size: 15px; line-height: 1.6; }
+        .footer { text-align: center; color: rgba(255,255,255,0.9); font-size: 13px; margin-top: 30px; padding: 10px; }
+        @media (max-width: 480px) { .main-title { font-size: 1.5rem; } .header-card { padding: 24px 16px; } .card { padding: 16px; } .activity-header { padding: 16px; } .activity-details.expanded { padding: 16px; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header-card">
+            <h1 class="main-title">🔥🔥网易创作匠活动上新🔥🔥</h1>
+            <p class="subtitle">👇 以下是今日上新的活动任务，欢迎大家多多参与投稿！</p>
+            <div class="header-notice">
+                <span class="notice-icon">💡</span>
+                <div class="notice-content">投稿前可以先看看活动亮点与投稿范例，选择最适合自己的内容方向哦～</div>
+            </div>
+        </div>
+        <div class="card">
+            <!-- 活动 1 -->
+            <div class="activity-item info">
+                <div class="activity-header" onclick="toggleExpand(0)">
+                    <div class="activity-header-content">
+                        <span class="activity-badge">活动 1</span>
+                        <div class="activity-title">网易云KPOP首发抢先听推广激励第十五期</div>
+                        <div class="activity-time">⏰ 2026-03-17 19:00 至 2026-04-07 19:00</div>
+                        <a href="#小程序://网易创作匠/aSPKUWKbfLcEIiF" class="activity-quick-link" onclick="event.stopPropagation()">👉 点击投稿</a>
+                    </div>
+                   <button class="expand-btn" id="btn-0">展开更多<span class="expand-icon">▼</span></button>
+                </div>
+                <div class="activity-details" id="details-0">
+                    <div class="detail-section"><div class="detail-label">🎯 活动亮点</div><div class="detail-content">从我们提供的KPOP歌单中任选曲目创作分享，多样创作方向随心选，操作简单易上手，参与即有机会赢取现金奖励！</div></div>
+                    <div class="detail-section"><div class="detail-label">💰 活动奖励</div><div class="detail-content">累计创作奖、推广全勤奖、分发创作奖升级，爆款作品抖音单条最高可获3000元，小红书单条最高可获2000元！回归创作者可获得额外奖励，优质作者可获得DOU+激励。</div></div>
+                    <div class="detail-section"><div class="detail-label">📀 推广专辑</div><div class="detail-content"><strong>《Training Day》LNGSHOT</strong><br><br>👉 <a href="https://music.163.com/#/artist?id=122117537" target="_blank" style="color: #667eea;">LNGSHOT - 歌手主页</a></div></div>
+                    <div class="detail-section"><div class="detail-label">🎵 推广歌曲</div><div class="detail-content"><ul><li>《Good Girls》LOUIS of LNGSHOT</li><li>《Boo Thang》WOOJIN of LNGSHOT</li><li>《Summer Eyes》OHYUL of LNGSHOT</li><li>《For Us》RYUL of LNGSHOT</li><li>《Vanilla Days》LNGSHOT</li></ul></div></div>
+                    <div class="detail-section"><div class="detail-label">📝 推荐创作方向</div><div class="detail-content">风景文压图、真人翻唱号（原声发布）、音乐营销号、真人推荐号</div></div>
+                </div>
+            </div>
+            <!-- 活动 2 -->
+            <div class="activity-item success">
+                <div class="activity-header" onclick="toggleExpand(1)">
+                    <div class="activity-header-content">
+                        <span class="activity-badge">活动 2</span>
+                        <div class="activity-title">网易云·独家播客《国风里的24节气》创作分享激励计划</div>
+                        <div class="activity-time">⏰ 2026年3月20日 18:00 - 4月3日 18:00</div>
+                        <a href="#小程序://网易创作匠/ABrXP0vOIuzBNgC" class="activity-quick-link" onclick="event.stopPropagation()">👉 点击投稿</a>
+                    </div>
+                    <button class="expand-btn" id="btn-1">展开更多<span class="expand-icon">▼</span></button>
+                </div>
+                <div class="activity-details" id="details-1">
+                    <div class="detail-section"><div class="detail-label">🎯 活动亮点</div><div class="detail-content">参与网易云优质播客分享创作计划，至高赢万元现金奖励</div></div>
+                    <div class="detail-section"><div class="detail-label">💰 活动奖励</div><div class="detail-content">创作福利全面升级加码！首发创作奖、全勤创作奖全新上线，投稿即有奖，人人可参与、易拿奖！优秀作品激励升级，爆款单条最高 5000 元！</div></div>
+                    <div class="detail-section"><div class="detail-label">📝 创作方向</div><div class="detail-content">内容安利/播客剪辑/播客分享/音乐分享</div></div>
+                </div>
+            </div>
+            <!-- 活动 3 -->
+            <div class="activity-item info2">
+                <div class="activity-header" onclick="toggleExpand(2)">
+                    <div class="activity-header-content">
+                        <span class="activity-badge">活动 3</span>
+                       <div class="activity-title">网易云好歌安利官赏金计划（第二十七期）</div>
+                        <div class="activity-time">⏰ 2026-03-17 18:00 至 2026-04-07 18:00</div>
+                        <a href="#小程序://网易创作匠/xxxxx" class="activity-quick-link" onclick="event.stopPropagation()">👉 点击投稿</a>
+                    </div>
+                    <button class="expand-btn" id="btn-2">展开更多<span class="expand-icon">▼</span></button>
+                </div>
+                <div class="activity-details" id="details-2">
+                    <div class="detail-section"><div class="detail-label">🎯 活动亮点</div><div class="detail-content">从我们提供的好歌中任选曲目创作分享，多样创作方向随心选，操作简单易上手，参与即有机会赢取现金奖励！</div></div>
+                    <div class="detail-section"><div class="detail-label">💰 活动奖励</div><div class="detail-content">累计创作奖、推广全勤奖、分发创作奖升级，爆款作品单条最高可获3000元！回归创作者可获得额外奖励，优质作品可获得DOU+激励。</div></div>
+                    <div class="detail-section"><div class="detail-label">🎵 推广歌曲</div><div class="detail-content"><strong>《会反光的你》反光镜</strong><br><br>❗ <a href="https://music.163.com/#/album?id=365675368" target="_blank" style="color: #667eea;">专辑链接</a><br>❗ <a href="https://music.163.com/#/son
+g?id=3357946991" target="_blank" style="color: #667eea;">主推歌曲链接</a></div></div>
+                    <div class="detail-section"><div class="detail-label">📝 可投稿类型</div><div class="detail-content">真人翻唱号（原声发布）、歌曲二创、乐队老歌情怀向、音乐营销号、真人推荐号、营销号推荐</div></div>
+                </div>
+            </div>
+        </div>
+        <div class="bottom-notice"><span class="bottom-notice-icon">⚠️</span><div class="bottom-notice-content">各位上传完作品以后不要忘记按照参加的对应活动的要求上传数据截图</div></div>
+        <div class="footer">每日更新 • 祝投稿顺利 🎉</div>
+    </div>
+    <script>
+        function toggleExpand(index) {
+            const details = document.getElementById(`details-${index}`);
+            const btn = document.getElementById(`btn-${index}`);
+            const isExpanded = details.classList.contains('expanded');
+            if (isExpanded) {
+                details.classList.remove('expanded');
+                btn.classList.remove('expanded');
+                btn.innerHTML = '展开更多<span class="expand-icon">▼</span>';
+            } else {
+                details.classList.add('expanded');
+                btn.classList.add('expanded');
+                btn.innerHTML = '收起<span class="expand-icon">▼</span>';
+            }
+        }
+    </script>
+</body>
+</html>
